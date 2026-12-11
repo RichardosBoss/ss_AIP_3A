@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3 Vizuálne smery loga &amp; DESIGN.md — Elektroinštalácie na hornej Orave</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --studio-bg: #eef1f4;
+      --studio-surface: #ffffff;
+      --studio-border: #d5dce3;
+      --studio-ink: #111827;
+      --studio-muted: #526071;
+      --studio-accent: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--studio-bg);
+      color: var(--studio-ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .studio-shell {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Header */
+    .studio-header {
+      background: var(--studio-surface);
+      border: 1px solid var(--studio-border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .studio-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--studio-accent);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .studio-header h1 {
+      margin: 0 0 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.5rem, 2.4vw, 2rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .studio-header p {
+      margin: 0;
+      color: var(--studio-muted);
+      max-width: 78ch;
+      font-size: 0.95rem;
+    }
+
+    .brief-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .brief-pill {
+      font-size: 12px;
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    /* Controls Toolbar */
+    .controls-bar {
+      background: var(--studio-surface);
+      border: 1px solid var(--studio-border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 12px;
+      z-index: 30;
+      box-shadow: 0 10px 30px -15px rgba(15, 23, 42, 0.14);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .control-group label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--studio-muted);
+    }
+
+    .text-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .studio-input {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--studio-ink);
+      background: #f8fafc;
+      min-width: 190px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .studio-input:focus {
+      outline: none;
+      border-color: var(--studio-accent);
+      background: #ffffff;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      padding: 3px;
+      border-radius: 9px;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: inherit;
+      color: #475569;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .segmented button:hover {
+      color: #0f172a;
+    }
+
+    .segmented button.active {
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Comparison Grid */
+    .directions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    .directions-grid.single-focus {
+      grid-template-columns: minmax(0, 980px);
+      justify-content: center;
+    }
+
+    @media (max-width: 1220px) {
+      .directions-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Direction Card */
+    .direction-card {
+      background: var(--studio-surface);
+      border: 1px solid var(--studio-border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .direction-card.hidden {
+      display: none;
+    }
+
+    .card-top {
+      padding: 20px 22px 16px;
+      border-bottom: 1px solid #edf1f5;
+    }
+
+    .dir-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .dir-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .dir-fit {
+      font-size: 12px;
+      color: var(--studio-muted);
+      font-weight: 500;
+    }
+
+    .card-top h2 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .card-top p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--studio-muted);
+    }
+
+    /* Logo Showcase Stage */
+    .logo-stage {
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      border-bottom: 1px solid #edf1f5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .stage-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.65;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .lockup-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 112px;
+      padding: 18px 16px;
+      border-radius: 12px;
+      border: 1px dashed rgba(128, 128, 128, 0.25);
+    }
+
+    .lockup-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      max-width: 100%;
+    }
+
+    .wordmark-stack {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.08;
+    }
+
+    .brand-title {
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 4px;
+      opacity: 0.8;
+    }
+
+    /* Secondary lockups & favicons */
+    .sub-lockups {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .sub-box {
+      border-radius: 10px;
+      padding: 14px 12px;
+      border: 1px solid rgba(128, 128, 128, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .stacked-lockup {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stacked-lockup .brand-title {
+      font-size: 1rem;
+    }
+
+    .stacked-lockup .brand-sub {
+      font-size: 0.6rem;
+      margin-top: 2px;
+    }
+
+    .scale-strip {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .scale-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      opacity: 0.7;
+    }
+
+    /* Website Preview Strip (zadanie.md header + interactive box motif) */
+    .section-block {
+      padding: 18px 22px;
+      border-bottom: 1px solid #edf1f5;
+    }
+
+    .block-heading {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--studio-muted);
+      margin: 0 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .web-mockup {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .web-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      gap: 8px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .web-nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .web-nav-links {
+      display: flex;
+      gap: 10px;
+      font-size: 10px;
+      opacity: 0.78;
+    }
+
+    @media (max-width: 480px) {
+      .web-nav-links {
+        display: none;
+      }
+    }
+
+    .web-tel-btn {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 9px;
+      text-decoration: none;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .web-hero {
+      padding: 16px 14px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .web-hero h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      line-height: 1.25;
+    }
+
+    .web-hero p {
+      margin: 0 0 10px;
+      font-size: 11px;
+      line-height: 1.4;
+      opacity: 0.85;
+    }
+
+    .web-cta {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 11px;
+      text-decoration: none;
+    }
+
+    .cabinet-mini {
+      border-radius: 6px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8px;
+    }
+
+    .cabinet-row {
+      display: flex;
+      gap: 3px;
+      align-items: center;
+    }
+
+    .breaker {
+      flex: 1;
+      height: 14px;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    /* Tokens Preview */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .swatch-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .swatch-color {
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .swatch-info {
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .swatch-token {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .swatch-role {
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    .type-specimen {
+      margin-top: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* DESIGN.md Spec Panel */
+    .spec-panel {
+      padding: 18px 22px 22px;
+      background: #fafbfc;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .spec-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .spec-tabs {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 2px;
+      border-radius: 7px;
+      gap: 2px;
+    }
+
+    .spec-tabs button {
+      border: none;
+      background: transparent;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+      color: #475569;
+      font-family: inherit;
+    }
+
+    .spec-tabs button.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .copy-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      transition: all 0.15s;
+    }
+
+    .copy-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .copy-btn.copied {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #166534;
+    }
+
+    .spec-prose {
+      font-size: 12.5px;
+      color: #334155;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .spec-item {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .spec-item h4 {
+      margin: 0 0 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #0f172a;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .spec-item p,
+    .spec-item ul {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .spec-item ul {
+      padding-left: 16px;
+    }
+
+    .spec-raw {
+      display: none;
+      margin: 0;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 8px;
+      padding: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      line-height: 1.5;
+      overflow-x: auto;
+      max-height: 460px;
+      white-space: pre;
+    }
+
+    .spec-raw.active {
+      display: block;
+    }
+
+    .spec-prose.hidden {
+      display: none;
+    }
+
+    /* Direction-specific theme rules */
+    /* Direction 1: Čistý Rozvádzač */
+    .dir-1 .dir-tag {
+      background: #e0f2fe;
+      color: #0f2942;
+    }
+    .dir-1 .brand-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+    }
+    .dir-1 .brand-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+    }
+
+    /* Direction 2: Oravský Domov & Iskra */
+    .dir-2 .dir-tag {
+      background: #dcfce7;
+      color: #1b3b2b;
+    }
+    .dir-2 .brand-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+    }
+    .dir-2 .brand-sub {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+    }
+
+    /* Direction 3: Bezpečný Impulz */
+    .dir-3 .dir-tag {
+      background: #fef9c3;
+      color: #713f12;
+    }
+    .dir-3 .brand-title {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+    .dir-3 .brand-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+    }
+
+    /* Background Modes applied to .logo-stage */
+    /* Mode: Light */
+    .mode-light .dir-1 .logo-stage {
+      background: #f8fafc;
+      color: #0f2942;
+    }
+    .mode-light .dir-1 .svg-primary { fill: #0f2942; stroke: #0f2942; }
+    .mode-light .dir-1 .svg-accent { fill: #b45309; stroke: #b45309; }
+
+    .mode-light .dir-2 .logo-stage {
+      background: #faf7f2;
+      color: #1b3b2b;
+    }
+    .mode-light .dir-2 .svg-primary { stroke: #1b3b2b; fill: none; }
+    .mode-light .dir-2 .svg-accent-fill { fill: #c2410c; stroke: #c2410c; }
+
+    .mode-light .dir-3 .logo-stage {
+      background: #f4f5f6;
+      color: #14171a;
+    }
+    .mode-light .dir-3 .svg-shield { fill: #14171a; }
+    .mode-light .dir-3 .svg-ring { stroke: #f5b800; fill: none; }
+    .mode-light .dir-3 .svg-bolt { fill: #f5b800; }
+
+    /* Mode: Dark */
+    .mode-dark .dir-1 .logo-stage {
+      background: #0f2942;
+      color: #f8fafc;
+    }
+    .mode-dark .dir-1 .svg-primary { fill: #f8fafc; stroke: #f8fafc; }
+    .mode-dark .dir-1 .svg-accent { fill: #f59e0b; stroke: #f59e0b; }
+
+    .mode-dark .dir-2 .logo-stage {
+      background: #1b3b2b;
+      color: #faf7f2;
+    }
+    .mode-dark .dir-2 .svg-primary { stroke: #faf7f2; fill: none; }
+    .mode-dark .dir-2 .svg-accent-fill { fill: #fb923c; stroke: #fb923c; }
+
+    .mode-dark .dir-3 .logo-stage {
+      background: #14171a;
+      color: #f4f5f6;
+    }
+    .mode-dark .dir-3 .svg-shield { fill: #f5b800; }
+    .mode-dark .dir-3 .svg-ring { stroke: #14171a; fill: none; }
+    .mode-dark .dir-3 .svg-bolt { fill: #14171a; }
+
+    /* Mode: Monochrome */
+    .mode-mono .logo-stage {
+      background: #ffffff;
+      color: #111111;
+    }
+    .mode-mono .dir-1 .svg-primary { fill: #111111; stroke: #111111; }
+    .mode-mono .dir-1 .svg-accent { fill: #6b7280; stroke: #6b7280; }
+
+    .mode-mono .dir-2 .svg-primary { stroke: #111111; fill: none; }
+    .mode-mono .dir-2 .svg-accent-fill { fill: #111111; stroke: #111111; }
+
+    .mode-mono .dir-3 .svg-shield { fill: #111111; }
+    .mode-mono .dir-3 .svg-ring { stroke: #ffffff; fill: none; }
+    .mode-mono .dir-3 .svg-bolt { fill: #ffffff; }
+
+    /* Comparison Matrix Table */
+    .matrix-card {
+      margin-top: 28px;
+      background: var(--studio-surface);
+      border: 1px solid var(--studio-border);
+      border-radius: 16px;
+      padding: 24px;
+      overflow-x: auto;
+    }
+
+    .matrix-card h2 {
+      margin: 0 0 6px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+    }
+
+    .matrix-card > p {
+      margin: 0 0 18px;
+      font-size: 0.9rem;
+      color: var(--studio-muted);
+    }
+
+    table.compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 760px;
+    }
+
+    table.compare-table th,
+    table.compare-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+
+    table.compare-table th {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #475569;
+      background: #f8fafc;
+    }
+
+    table.compare-table td:first-child {
+      font-weight: 600;
+      color: #0f172a;
+      width: 190px;
+    }
+
+    .studio-footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--studio-muted);
+    }
+  </style>
+</head>
+<body class="mode-light">
+  <div class="studio-shell">
+    <!-- Studio Header -->
+    <header class="studio-header">
+      <div>
+        <div class="studio-kicker">
+          <span>DESIGN.MD SPEC</span>
+          <span>•</span>
+          <span>google-labs-code/design.md</span>
+        </div>
+        <h1>Vizuálne smery loga — Elektroinštalácie na hornej Orave</h1>
+        <p>
+          Porovnanie 3 koncepčne odlišných vizuálnych smerov vychádzajúcich zo súborov
+          <strong>zadanie.md</strong> a <strong>positioning.md</strong> („Poriadok v každom kábli. Bezpečná elektroinštalácia pre novostavby aj staršie domy na hornej Orave.“).
+          Každý smer obsahuje vektorové SVG logo, ukážku hlavičky webu s otvárajúcou sa skrinkou a kompletnú tokenizovanú dokumentáciu podľa štandardu <code>DESIGN.md</code>.
+        </p>
+        <div class="brief-pills">
+          <span class="brief-pill">📍 Horná Orava (Námestovo, Tvrdošín, Trstená)</span>
+          <span class="brief-pill">🎯 Majitelia domov &amp; novostavieb</span>
+          <span class="brief-pill">⚡ Motív: Poriadok, čistý rozvádzač, bezpečnosť</span>
+          <span class="brief-pill">📱 Rýchly mobilný kontakt (tel:)</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Interactive Comparison Toolbar -->
+    <section class="controls-bar" aria-label="Ovládanie porovnania">
+      <div class="text-inputs">
+        <div class="control-group">
+          <label for="brandNameInput">Názov firmy (testovanie v reálnom čase)</label>
+          <input id="brandNameInput" class="studio-input" type="text" value="ORAVA ELEKTRO" maxlength="24" />
+        </div>
+        <div class="control-group">
+          <label for="brandSubInput">Podtitul / Slogan</label>
+          <input id="brandSubInput" class="studio-input" type="text" value="ELEKTROINŠTALÁCIE • ORAVA" maxlength="34" />
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Pozadie loga (test čitateľnosti)</label>
+        <div class="segmented" id="bgModeSwitch">
+          <button type="button" data-mode="mode-light" class="active">Svetlé</button>
+          <button type="button" data-mode="mode-dark">Tmavé</button>
+          <button type="button" data-mode="mode-mono">Monochromatické (pečiatka)</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Rozloženie</label>
+        <div class="segmented" id="layoutSwitch">
+          <button type="button" data-view="all" class="active">Všetky 3 vedľa seba</button>
+          <button type="button" data-view="dir-1">Smer 1</button>
+          <button type="button" data-view="dir-2">Smer 2</button>
+          <button type="button" data-view="dir-3">Smer 3</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Directions Comparison Grid -->
+    <main class="directions-grid" id="directionsGrid">
+
+      <!-- =========================================================
+           SMER 1: ČISTÝ ROZVÁDZAČ (PRECÍZNY INŽINIERSKY MINIMALIZMUS)
+           ========================================================= -->
+      <article class="direction-card dir-1" id="card-dir-1">
+        <div class="card-top">
+          <div class="dir-meta">
+            <span class="dir-tag">Smer 01 • Inžiniersky poriadok</span>
+            <span class="dir-fit">Novostavby &amp; čisté rozvádzače</span>
+          </div>
+          <h2>Čistý Rozvádzač</h2>
+          <p>
+            Písmeno „E“ vytvorené z troch zarovnaných modulov DIN lišty s aktívnym medeným spínačom. Priamo odráža heslo <em>„Poriadok v každom kábli“</em> a motív elektrickej skrinky.
+          </p>
+        </div>
+
+        <div class="logo-stage">
+          <div>
+            <span class="stage-label">Hlavné horizontálne logo</span>
+            <div class="lockup-primary">
+              <div class="lockup-row">
+                <!-- SVG Mark 1: Modular Switchboard E -->
+                <svg width="56" height="56" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <rect x="7" y="7" width="50" height="50" rx="8" class="svg-primary" style="fill:none;" stroke-width="5"/>
+                  <rect x="17" y="17" width="30" height="7" rx="2" class="svg-primary" stroke="none"/>
+                  <rect x="17" y="28.5" width="20" height="7" rx="2" class="svg-primary" stroke="none"/>
+                  <rect x="40" y="28.5" width="7" height="7" rx="2" class="svg-accent" stroke="none"/>
+                  <rect x="17" y="40" width="30" height="7" rx="2" class="svg-primary" stroke="none"/>
+                </svg>
+                <div class="wordmark-stack">
+                  <span class="brand-title js-brand-title">ORAVA ELEKTRO</span>
+                  <span class="brand-sub js-brand-sub">ELEKTROINŠTALÁCIE • ORAVA</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-lockups">
+            <div class="sub-box">
+              <span class="stage-label">Vertikálny odznak</span>
+              <div class="stacked-lockup">
+                <svg width="42" height="42" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <rect x="7" y="7" width="50" height="50" rx="8" class="svg-primary" style="fill:none;" stroke-width="5"/>
+                  <rect x="17" y="17" width="30" height="7" rx="2" class="svg-primary" stroke="none"/>
+                  <rect x="17" y="28.5" width="20" height="7" rx="2" class="svg-primary" stroke="none"/>
+                  <rect x="40" y="28.5" width="7" height="7" rx="2" class="svg-accent" stroke="none"/>
+                  <rect x="17" y="40" width="30" height="7" rx="2" class="svg-primary" stroke="none"/>
+                </svg>
+                <div class="wordmark-stack">
+                  <span class="brand-title js-brand-title">ORAVA ELEKTRO</span>
+                  <span class="brand-sub js-brand-sub">ELEKTROINŠTALÁCIE • ORAVA</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sub-box">
+              <span class="stage-label">Škálovanie ikony (Favicon)</span>
+              <div class="scale-strip">
+                <div class="scale-item">
+                  <svg width="40" height="40" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <rect x="7" y="7" width="50" height="50" rx="8" class="svg-primary" style="fill:none;" stroke-width="5"/>
+                    <rect x="17" y="17" width="30" height="7" rx="2" class="svg-primary" stroke="none"/>
+                    <rect x="17" y="28.5" width="20" height="7" rx="2" class="svg-primary" stroke="none"/>
+                    <rect x="40" y="28.5" width="7" height="7" rx="2" class="svg-accent" stroke="none"/>
+                    <rect x="17" y="40" width="30" height="7" rx="2" class="svg-primary" stroke="none"/>
+                  </svg>
+                  <span>40px</span>
+                </div>
+                <div class="scale-item">
+                  <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <rect x="7" y="7" width="50" height="50" rx="8" class="svg-primary" style="fill:none;" stroke-width="5"/>
+                    <rect x="17" y="17" width="30" height="7" rx="2" class="svg-primary" stroke="none"/>
+                    <rect x="17" y="28.5" width="20" height="7" rx="2" class="svg-primary" stroke="none"/>
+                    <rect x="40" y="28.5" width="7" height="7" rx="2" class="svg-accent" stroke="none"/>
+                    <rect x="17" y="40" width="30" height="7" rx="2" class="svg-primary" stroke="none"/>
+                  </svg>
+                  <span>24px</span>
+                </div>
+                <div class="scale-item">
+                  <svg width="16" height="16" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <rect x="7" y="7" width="50" height="50" rx="8" class="svg-primary" style="fill:none;" stroke-width="5.5"/>
+                    <rect x="17" y="17" width="30" height="7" rx="2" class="svg-primary" stroke="none"/>
+                    <rect x="17" y="28.5" width="20" height="7" rx="2" class="svg-primary" stroke="none"/>
+                    <rect x="40" y="28.5" width="7" height="7" rx="2" class="svg-accent" stroke="none"/>
+                    <rect x="17" y="40" width="30" height="7" rx="2" class="svg-primary" stroke="none"/>
+                  </svg>
+                  <span>16px</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini Web Preview -->
+        <div class="section-block">
+          <div class="block-heading">
+            <span>Náhľad hlavičky &amp; Hero (podľa zadanie.md)</span>
+            <span>Radius: 8px</span>
+          </div>
+          <div class="web-mockup" style="background:#F8FAFC; color:#0F2942;">
+            <div class="web-nav" style="background:#FFFFFF;">
+              <div class="web-nav-brand" style="font-family:'Space Grotesk',sans-serif;">
+                <svg width="20" height="20" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <rect x="7" y="7" width="50" height="50" rx="8" stroke="#0F2942" stroke-width="5.5"/>
+                  <rect x="17" y="17" width="30" height="7" rx="2" fill="#0F2942"/>
+                  <rect x="17" y="28.5" width="20" height="7" rx="2" fill="#0F2942"/>
+                  <rect x="40" y="28.5" width="7" height="7" rx="2" fill="#B45309"/>
+                  <rect x="17" y="40" width="30" height="7" rx="2" fill="#0F2942"/>
+                </svg>
+                <span class="js-brand-title">ORAVA ELEKTRO</span>
+              </div>
+              <div class="web-nav-links">
+                <span>Služby</span>
+                <span>Ukážky</span>
+                <span>Cenník</span>
+              </div>
+              <a href="tel:+421905123456" class="web-tel-btn" style="background:#B45309; color:#FFFFFF; border-radius:6px; font-family:'JetBrains Mono',monospace;">
+                📞 0905 123 456
+              </a>
+            </div>
+            <div class="web-hero">
+              <div>
+                <h3 style="font-family:'Space Grotesk',sans-serif;">Poriadok v každom kábli na hornej Orave.</h3>
+                <p>Čisté rozvádzače, nové rozvody a opravy porúch podľa noriem.</p>
+                <span class="web-cta" style="background:#0F2942; color:#FFFFFF; border-radius:6px;">Kontaktujte nás</span>
+              </div>
+              <div class="cabinet-mini" style="background:#0F2942; color:#F8FAFC; border:2px solid #475569;">
+                <div style="font-size:7px; opacity:0.7; display:flex; justify-content:space-between;">
+                  <span>ROZVÁDZAČ 01</span>
+                  <span style="color:#F59E0B;">● OK</span>
+                </div>
+                <div class="cabinet-row">
+                  <div class="breaker" style="background:#1E3A5F; border:1px solid #475569;">B16</div>
+                  <div class="breaker" style="background:#1E3A5F; border:1px solid #475569;">B16</div>
+                  <div class="breaker" style="background:#F59E0B; color:#0F2942;">FI</div>
+                </div>
+                <div class="cabinet-row">
+                  <div class="breaker" style="background:#1E3A5F; border:1px solid #475569;">B10</div>
+                  <div class="breaker" style="background:#1E3A5F; border:1px solid #475569;">C16</div>
+                  <div class="breaker" style="background:#1E3A5F; border:1px solid #475569;">SPD</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Design Tokens -->
+        <div class="section-block">
+          <div class="block-heading">
+            <span>Tokeny farieb &amp; Písmo</span>
+            <span>WCAG AA+ overené</span>
+          </div>
+          <div class="palette-grid">
+            <div class="swatch-card">
+              <div class="swatch-color" style="background:#0F2942; color:#F8FAFC;">#0F2942 • 14.1:1</div>
+              <div class="swatch-info">
+                <span class="swatch-token">{colors.primary}</span>
+                <span class="swatch-role">Rozvádzačová modrá (nadpisy, rám)</span>
+              </div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-color" style="background:#475569; color:#FFFFFF;">#475569 • 7.1:1</div>
+              <div class="swatch-info">
+                <span class="swatch-token">{colors.secondary}</span>
+                <span class="swatch-role">DIN bridlicová (popisy, deliče)</span>
+              </div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-color" style="background:#B45309; color:#FFFFFF;">#B45309 • 5.0:1</div>
+              <div class="swatch-info">
+                <span class="swatch-token">{colors.tertiary}</span>
+                <span class="swatch-role">Medená fáza (CTA, stavový spínač)</span>
+              </div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-color" style="background:#F8FAFC; color:#0F2942; border-bottom:1px solid #e2e8f0;">#F8FAFC</div>
+              <div class="swatch-info">
+                <span class="swatch-token">{colors.neutral}</span>
+                <span class="swatch-role">Porcelánový panel (pozadie)</span>
+              </div>
+            </div>
+          </div>
+          <div class="type-specimen">
+            <div style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:15px; color:#0F2942;">Space Grotesk 700 — Technický nadpis (H1)</div>
+            <div style="font-family:'Inter',sans-serif; font-size:12px; color:#475569;">Inter 400 — Čitateľný text pre majiteľov domov a cenníky.</div>
+            <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#B45309; font-weight:600;">JetBrains Mono 600 — +421 905 123 456 • STN 33 2000</div>
+          </div>
+        </div>
+
+        <!-- DESIGN.md Spec -->
+        <div class="spec-panel">
+          <div class="spec-header">
+            <div class="spec-tabs">
+              <button type="button" class="active" data-spec-tab="prose" data-target="dir-1">DESIGN.md Prehľad</button>
+              <button type="button" data-spec-tab="raw" data-target="dir-1">Surový YAML + MD</button>
+            </div>
+            <button type="button" class="copy-btn" data-copy="raw-dir-1">Kopírovať DESIGN.md</button>
+          </div>
+
+          <div class="spec-prose" id="prose-dir-1">
+            <div class="spec-item">
+              <h4>## Overview</h4>
+              <p>Technická čistota bez korporátneho chladu. Identita stavia na symetrii modulárneho rozvádzača a jasnom kontraste medzi pokojnou námorníckou a medenou fázou.</p>
+            </div>
+            <div class="spec-item">
+              <h4>## Colors &amp; Typography</h4>
+              <p><code>{colors.primary}</code> (#0F2942) nesie hlavnú hierarchiu na čistom <code>{colors.neutral}</code> (#F8FAFC). <code>{colors.tertiary}</code> (#B45309) je vyhradená iba pre telefonické CTA a aktívne indikátory. Nadpisy v <code>Space Grotesk</code>, technické kódy a čísla v <code>JetBrains Mono</code>.</p>
+            </div>
+            <div class="spec-item">
+              <h4>## Layout, Elevation &amp; Shapes</h4>
+              <p>Prísna 8px mriežka (DIN modulárny rytmus), jednotné zaoblenie <code>8px</code> (<code>{rounded.md}</code>) pre karty aj logo, nulové rozmazané tiene — hĺbku tvorí 1px okraj a tónový kontrast plôch.</p>
+            </div>
+            <div class="spec-item">
+              <h4>## Do's and Don'ts</h4>
+              <ul>
+                <li><strong>Do:</strong> Použi <code>{colors.tertiary}</code> pre klikateľné <code>tel:</code> tlačidlo v hlavičke a na spínač v logu.</li>
+                <li><strong>Don't:</strong> Nepoužívaj žlté neónové žiarenie ani náhodné zaoblenia mimo stupnice <code>4px / 8px</code>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <pre class="spec-raw" id="raw-dir-1">---
+name: "Čistý Rozvádzač — Elektroinštalácie na hornej Orave"
+description: "Precízny inžiniersky minimalizmus inšpirovaný prehľadným DIN rozvádzačom a poriadkom v každom kábli."
+colors:
+  primary: "#0F2942"
+  secondary: "#475569"
+  tertiary: "#B45309"
+  tertiary-dark-surface: "#F59E0B"
+  neutral: "#F8FAFC"
+  surface-elevated: "#FFFFFF"
+typography:
+  h1:
+    fontFamily: "Space Grotesk"
+    fontSize: "2.5rem"
+    fontWeight: 700
+    lineHeight: 1.15
+  body-md:
+    fontFamily: "Inter"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.6
+  label-caps:
+    fontFamily: "JetBrains Mono"
+    fontSize: "0.75rem"
+    fontWeight: 600
+    letterSpacing: "0.06em"
+spacing:
+  unit: "4px"
+  sm: "8px"
+  md: "16px"
+  lg: "32px"
+  xl: "64px"
+rounded:
+  sm: "4px"
+  md: "8px"
+  lg: "12px"
+elevation:
+  card: "0 1px 3px rgba(15, 41, 66, 0.08)"
+  cabinet: "0 12px 28px -8px rgba(15, 41, 66, 0.16)"
+components:
+  button-cta:
+    backgroundColor: "{colors.tertiary}"
+    textColor: "#FFFFFF"
+    borderRadius: "{rounded.sm}"
+    padding: "{spacing.sm} {spacing.md}"
+  card-service:
+    backgroundColor: "{colors.surface-elevated}"
+    borderColor: "#E2E8F0"
+    borderRadius: "{rounded.md}"
+---
+
+## Overview
+Čistý Rozvádzač premieňa zložité elektroinštalácie na hornej Orave na prehľadný, dôveryhodný systém. Cieľom je vizuálne dokázať poriadok v každom kábli skôr, než elektrikár príde na obhliadku domu.
+
+## Colors
+- **Primary (`{colors.primary}`):** Hlboká rozvádzačová modrá pre nadpisy, hlavné logo a štruktúru otvárajúcej sa elektrickej skrinky.
+- **Secondary (`{colors.secondary}`):** Bridlicová sivá pre doplnkové popisy, cenníkové poznámky a jemné orámovania.
+- **Tertiary (`{colors.tertiary}`):** Medená fázová farba vyhradená výhradne pre primárne CTA (`tel:` zavolanie) a aktívny modul v logu. Na tmavom podklade `#0F2942` použi `{colors.tertiary-dark-surface}` (`#F59E0B`).
+- **Neutral (`{colors.neutral}`):** Čistý porcelánový podklad s vysokým kontrastom (14.1:1 s primary).
+
+## Typography
+Nadpisy používajú `Space Grotesk` (700) s pevnou geometriou, bežný text pre majiteľov domov je v `Inter` (400/500). Telefónne čísla, označenia ističov (B16, FI) a normy vždy v `JetBrains Mono`.
+
+## Layout
+Dodržiavaj 12-stĺpcovú mriežku so šírkou kontajnera `1200px` a rozstupmi zo stupnice `spacing` (`8px`, `16px`, `32px`, `64px`).
+
+## Elevation & Depth
+Uprednostňuj čisté 1px ohraničenia pred ťažkými tieňmi. Tieň `{elevation.cabinet}` použi iba pre interaktívnu otvárajúcu sa skrinku v Hero sekcii.
+
+## Shapes
+Všetky prvky vychádzajú z prísnej modulárnej geometrie s jednotným zaoblením `{rounded.md}` (`8px`) pre karty a `{rounded.sm}` (`4px`) pre tlačidlá a ističe.
+
+## Components
+- **Header:** Sticky biela lišta s logom vľavo a okamžite klikateľným `button-cta` s telefónnym číslom vpravo.
+- **Hero Cabinet:** Skrinka používa `{colors.primary}` dvierka a pri otvorení odhaľuje usporiadané ističe s akcentom `{colors.tertiary-dark-surface}`.
+
+## Do's and Don'ts
+- **Do:** Zachovaj minimálne 4.5:1 kontrast pre všetky texty a rezervuj `{colors.tertiary}` iba pre akcie a kľúčové indikátory.
+- **Don't:** Nepridávaj gradienty, neónové žiary ani fotobankové ilustrácie žiaroviek a bleskov.</pre>
+        </div>
+      </article>
+
+      <!-- =========================================================
+           SMER 2: ORAVSKÝ DOMOV & ISKRA (TEPLÝ REMESELNÝ MODERNIZMUS)
+           ========================================================= -->
+      <article class="direction-card dir-2" id="card-dir-2">
+        <div class="card-top">
+          <div class="dir-meta">
+            <span class="dir-tag">Smer 02 • Lokálna dôvera</span>
+            <span class="dir-fit">Staršie domy &amp; rodiny</span>
+          </div>
+          <h2>Oravský Domov &amp; Iskra</h2>
+          <p>
+            Štít rodinného domu s presahom strechy a bezpečne uzemnenou medenou zástrčkou v jadre. Ľudský, teplý tón bez priemyselného žargónu, zakorenený v oravskom regióne.
+          </p>
+        </div>
+
+        <div class="logo-stage">
+          <div>
+            <span class="stage-label">Hlavné horizontálne logo</span>
+            <div class="lockup-primary">
+              <div class="lockup-row">
+                <!-- SVG Mark 2: House Gable + Grounded Copper Plug -->
+                <svg width="56" height="56" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M11 30 L32 11 L53 30" class="svg-primary" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M16 26 V52 H23.5" class="svg-primary" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M48 26 V52 H40.5" class="svg-primary" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <line x1="27.5" y1="28" x2="27.5" y2="37" class="svg-accent-fill" stroke-width="4" stroke-linecap="round"/>
+                  <line x1="36.5" y1="28" x2="36.5" y2="37" class="svg-accent-fill" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M23.5 37 H40.5 V43 C40.5 47.69 36.69 51.5 32 51.5 C27.31 51.5 23.5 47.69 23.5 43 V37 Z" class="svg-accent-fill" stroke="none"/>
+                  <line x1="32" y1="51.5" x2="32" y2="57" class="svg-accent-fill" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+                <div class="wordmark-stack">
+                  <span class="brand-title js-brand-title">ORAVA ELEKTRO</span>
+                  <span class="brand-sub js-brand-sub">ELEKTROINŠTALÁCIE • ORAVA</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-lockups">
+            <div class="sub-box">
+              <span class="stage-label">Vertikálny odznak</span>
+              <div class="stacked-lockup">
+                <svg width="42" height="42" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M11 30 L32 11 L53 30" class="svg-primary" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M16 26 V52 H23.5" class="svg-primary" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M48 26 V52 H40.5" class="svg-primary" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <line x1="27.5" y1="28" x2="27.5" y2="37" class="svg-accent-fill" stroke-width="4" stroke-linecap="round"/>
+                  <line x1="36.5" y1="28" x2="36.5" y2="37" class="svg-accent-fill" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M23.5 37 H40.5 V43 C40.5 47.69 36.69 51.5 32 51.5 C27.31 51.5 23.5 47.69 23.5 43 V37 Z" class="svg-accent-fill" stroke="none"/>
+                  <line x1="32" y1="51.5" x2="32" y2="57" class="svg-accent-fill" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+                <div class="wordmark-stack">
+                  <span class="brand-title js-brand-title">ORAVA ELEKTRO</span>
+                  <span class="brand-sub js-brand-sub">ELEKTROINŠTALÁCIE • ORAVA</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sub-box">
+              <span class="stage-label">Škálovanie ikony (Favicon)</span>
+              <div class="scale-strip">
+                <div class="scale-item">
+                  <svg width="40" height="40" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <path d="M11 30 L32 11 L53 30" class="svg-primary" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 26 V52 H23.5" class="svg-primary" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M48 26 V52 H40.5" class="svg-primary" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="27.5" y1="28" x2="27.5" y2="37" class="svg-accent-fill" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="36.5" y1="28" x2="36.5" y2="37" class="svg-accent-fill" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M23.5 37 H40.5 V43 C40.5 47.69 36.69 51.5 32 51.5 C27.31 51.5 23.5 47.69 23.5 43 V37 Z" class="svg-accent-fill" stroke="none"/>
+                    <line x1="32" y1="51.5" x2="32" y2="57" class="svg-accent-fill" stroke-width="4" stroke-linecap="round"/>
+                  </svg>
+                  <span>40px</span>
+                </div>
+                <div class="scale-item">
+                  <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <path d="M11 30 L32 11 L53 30" class="svg-primary" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 26 V52 H23.5" class="svg-primary" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M48 26 V52 H40.5" class="svg-primary" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="27.5" y1="28" x2="27.5" y2="37" class="svg-accent-fill" stroke-width="4.5" stroke-linecap="round"/>
+                    <line x1="36.5" y1="28" x2="36.5" y2="37" class="svg-accent-fill" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M23.5 37 H40.5 V43 C40.5 47.69 36.69 51.5 32 51.5 C27.31 51.5 23.5 47.69 23.5 43 V37 Z" class="svg-accent-fill" stroke="none"/>
+                  </svg>
+                  <span>24px</span>
+                </div>
+                <div class="scale-item">
+                  <svg width="16" height="16" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <path d="M11 30 L32 11 L53 30" class="svg-primary" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 26 V52 H23" class="svg-primary" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M48 26 V52 H41" class="svg-primary" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M24 35 H40 V43 C40 47.5 36.5 51 32 51 C27.5 51 24 47.5 24 43 V35 Z" class="svg-accent-fill" stroke="none"/>
+                  </svg>
+                  <span>16px</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini Web Preview -->
+        <div class="section-block">
+          <div class="block-heading">
+            <span>Náhľad hlavičky &amp; Hero (podľa zadanie.md)</span>
+            <span>Radius: 12px</span>
+          </div>
+          <div class="web-mockup" style="background:#FAF7F2; color:#1B3B2B;">
+            <div class="web-nav" style="background:#FFFFFF;">
+              <div class="web-nav-brand" style="font-family:'Plus Jakarta Sans',sans-serif;">
+                <svg width="20" height="20" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M11 30 L32 11 L53 30" stroke="#1B3B2B" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M16 26 V52 H23.5" stroke="#1B3B2B" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M48 26 V52 H40.5" stroke="#1B3B2B" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M23.5 37 H40.5 V43 C40.5 47.69 36.69 51.5 32 51.5 C27.31 51.5 23.5 47.69 23.5 43 V37 Z" fill="#C2410C"/>
+                </svg>
+                <span class="js-brand-title">ORAVA ELEKTRO</span>
+              </div>
+              <div class="web-nav-links">
+                <span>Služby</span>
+                <span>Ukážky</span>
+                <span>Cenník</span>
+              </div>
+              <a href="tel:+421905123456" class="web-tel-btn" style="background:#C2410C; color:#FFFFFF; border-radius:999px; font-family:'Plus Jakarta Sans',sans-serif;">
+                📞 Zavolať hneď
+              </a>
+            </div>
+            <div class="web-hero">
+              <div>
+                <h3 style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800;">Bezpečný domov na roky pre celú hornú Oravu.</h3>
+                <p>Výmena starých rozvodov a poctivá práca bez zložitého žargónu.</p>
+                <span class="web-cta" style="background:#1B3B2B; color:#FAF7F2; border-radius:999px;">Dohodnúť obhliadku</span>
+              </div>
+              <div class="cabinet-mini" style="background:#FFFFFF; color:#1B3B2B; border:2px solid #1B3B2B; border-radius:10px;">
+                <div style="font-size:7px; font-weight:700; display:flex; justify-content:space-between;">
+                  <span>DOMOV</span>
+                  <span style="color:#C2410C;">ISTOTA</span>
+                </div>
+                <div class="cabinet-row">
+                  <div class="breaker" style="background:#E6EFEA; color:#1B3B2B;">KUCHYŇA</div>
+                  <div class="breaker" style="background:#C2410C; color:#FFFFFF;">DOM</div>
+                </div>
+                <div class="cabinet-row">
+                  <div class="breaker" style="background:#E6EFEA; color:#1B3B2B;">SVETLÁ</div>
+                  <div class="breaker" style="background:#E6EFEA; color:#1B3B2B;">KÚRENIE</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Design Tokens -->
+        <div class="section-block">
+          <div class="block-heading">
+            <span>Tokeny farieb &amp; Písmo</span>
+            <span>WCAG AA+ overené</span>
+          </div>
+          <div class="palette-grid">
+            <div class="swatch-card">
+              <div class="swatch-color" style="background:#1B3B2B; color:#FAF7F2;">#1B3B2B • 11.3:1</div>
+              <div class="swatch-info">
+                <span class="swatch-token">{colors.primary}</span>
+                <span class="swatch-role">Oravský smrek (štít domu, text)</span>
+              </div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-color" style="background:#4E5A52; color:#FFFFFF;">#4E5A52 • 6.7:1</div>
+              <div class="swatch-info">
+                <span class="swatch-token">{colors.secondary}</span>
+                <span class="swatch-role">Machová bridlica (doplnkový text)</span>
+              </div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-color" style="background:#C2410C; color:#FFFFFF;">#C2410C • 5.2:1</div>
+              <div class="swatch-info">
+                <span class="swatch-token">{colors.tertiary}</span>
+                <span class="swatch-role">Teplá meď (zástrčka, CTA)</span>
+              </div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-color" style="background:#FAF7F2; color:#1B3B2B; border-bottom:1px solid #e2e8f0;">#FAF7F2</div>
+              <div class="swatch-info">
+                <span class="swatch-token">{colors.neutral}</span>
+                <span class="swatch-role">Teplá omietka (pozadie domova)</span>
+              </div>
+            </div>
+          </div>
+          <div class="type-specimen">
+            <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:15px; color:#1B3B2B;">Plus Jakarta Sans 800 — Priateľský titulok</div>
+            <div style="font-family:'Plus Jakarta Sans',sans-serif; font-size:12px; color:#4E5A52;">Plus Jakarta Sans 400 — Zrozumiteľné vysvetlenie pre rodiny.</div>
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#C2410C; font-weight:500;">IBM Plex Mono 500 — Po–Pi 7:30–17:00 • Námestovo</div>
+          </div>
+        </div>
+
+        <!-- DESIGN.md Spec -->
+        <div class="spec-panel">
+          <div class="spec-header">
+            <div class="spec-tabs">
+              <button type="button" class="active" data-spec-tab="prose" data-target="dir-2">DESIGN.md Prehľad</button>
+              <button type="button" data-spec-tab="raw" data-target="dir-2">Surový YAML + MD</button>
+            </div>
+            <button type="button" class="copy-btn" data-copy="raw-dir-2">Kopírovať DESIGN.md</button>
+          </div>
+
+          <div class="spec-prose" id="prose-dir-2">
+            <div class="spec-item">
+              <h4>## Overview</h4>
+              <p>Teplý remeselný modernizmus pre majiteľov rodinných domov na hornej Orave. Spája lesnú zeleň regiónu s prívetivým teplom medeného vodiča na jemnom krémovom podklade.</p>
+            </div>
+            <div class="spec-item">
+              <h4>## Colors &amp; Typography</h4>
+              <p><code>{colors.primary}</code> (#1B3B2B) na <code>{colors.neutral}</code> (#FAF7F2) pôsobí pokojne a spoľahlivo. <code>{colors.tertiary}</code> (#C2410C) poháňa CTA tlačidlá. Jednotná rodina <code>Plus Jakarta Sans</code> zaručuje priateľský, nekorporátny tón.</p>
+            </div>
+            <div class="spec-item">
+              <h4>## Layout, Elevation &amp; Shapes</h4>
+              <p>Priestranné rozloženie s väčšími medzerami (<code>24px / 48px</code>), mäkkými zaobleniami <code>12px</code> pre karty a tvarom pilulky (<code>9999px</code>) pre hlavné CTA tlačidlá.</p>
+            </div>
+            <div class="spec-item">
+              <h4>## Do's and Don'ts</h4>
+              <ul>
+                <li><strong>Do:</strong> Uprednostňuj reálne fotky rozvádzačov zasadené do kariet s teplým okrajom.</li>
+                <li><strong>Don't:</strong> Nepoužívaj studenú čistú čiernu (#000000) ani priemyselné výstražné pruhy.</li>
+              </ul>
+            </div>
+          </div>
+
+          <pre class="spec-raw" id="raw-dir-2">---
+name: "Oravský Domov & Iskra — Elektroinštalácie na hornej Orave"
+description: "Teplý remeselný modernizmus zameraný na bezpečný domov, rodiny a zrozumiteľnú komunikáciu bez žargónu."
+colors:
+  primary: "#1B3B2B"
+  secondary: "#4E5A52"
+  tertiary: "#C2410C"
+  tertiary-dark-surface: "#FB923C"
+  neutral: "#FAF7F2"
+  surface-elevated: "#FFFFFF"
+typography:
+  h1:
+    fontFamily: "Plus Jakarta Sans"
+    fontSize: "2.5rem"
+    fontWeight: 800
+    lineHeight: 1.18
+  body-md:
+    fontFamily: "Plus Jakarta Sans"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.65
+  label-caps:
+    fontFamily: "IBM Plex Mono"
+    fontSize: "0.75rem"
+    fontWeight: 500
+    letterSpacing: "0.05em"
+spacing:
+  unit: "4px"
+  sm: "8px"
+  md: "16px"
+  lg: "24px"
+  xl: "48px"
+rounded:
+  sm: "8px"
+  md: "12px"
+  full: "9999px"
+elevation:
+  card: "0 4px 14px rgba(27, 59, 43, 0.06)"
+  cta: "0 6px 16px rgba(194, 65, 12, 0.22)"
+components:
+  button-cta:
+    backgroundColor: "{colors.tertiary}"
+    textColor: "#FFFFFF"
+    borderRadius: "{rounded.full}"
+    padding: "10px 20px"
+  card-service:
+    backgroundColor: "{colors.surface-elevated}"
+    borderColor: "#E5DFD5"
+    borderRadius: "{rounded.md}"
+---
+
+## Overview
+Oravský Domov & Iskra stavia na ľudskom, lokálnom remesle. Majiteľ domu na hornej Orave má hneď cítiť, že hovorí so spoľahlivým odborníkom zo susedstva, nie s chladnou korporáciou.
+
+## Colors
+- **Primary (`{colors.primary}`):** Hlboká oravská smreková pre nadpisy a ochrannú siluetu domu v logu.
+- **Secondary (`{colors.secondary}`):** Prírodná sivá pre doplnkové informácie a popisy lokalít.
+- **Tertiary (`{colors.tertiary}`):** Teplá medená terakota pre kľúčové akcie (obhliadka, zavolanie) a zástrčku v logu.
+- **Neutral (`{colors.neutral}`):** Teplý omietkový odtieň miesto sterilnej bielej.
+
+## Typography
+Hlavná identita používa `Plus Jakarta Sans` (váha 800 pre nadpisy, 400 pre text). Doplnkové časy dostupnosti a kontakty využívajú `IBM Plex Mono`.
+
+## Layout
+Vzdušné sekcie s dôrazom na čitateľnosť pre bežných občanov. Fotografie *pred a po* zobrazuj vedľa seba v dvoch rovnakých stĺpcoch.
+
+## Elevation & Depth
+Jemné teplé tiene `{elevation.card}` oddeľujú karty služieb a cenníka od podkladu `{colors.neutral}`.
+
+## Shapes
+Zaoblené priateľské rohy `{rounded.md}` (`12px`) pre bloky a plné zaoblenie `{rounded.full}` pre akčné tlačidlá.
+
+## Components
+- **Interactive Cabinet:** V Hero sekcii pôsobí ako priateľský prierez domácim rozvádzačom so zrozumiteľnými popismi (Kuchyňa, Svetlá, Kúrenie).
+
+## Do's and Don'ts
+- **Do:** Píš jasným ľudským jazykom a drž teplý kontrast `#1B3B2B` na `#FAF7F2`.
+- **Don't:** Nepoužívaj ostré nulové rohy, agresívne žlté varovania ani technokratické tabuľky.</pre>
+        </div>
+      </article>
+
+      <!-- =========================================================
+           SMER 3: BEZPEČNÝ IMPULZ (VYSOKOKONTRASTNÁ SERVISNÁ POHOTOVOSŤ)
+           ========================================================= -->
+      <article class="direction-card dir-3" id="card-dir-3">
+        <div class="card-top">
+          <div class="dir-meta">
+            <span class="dir-tag">Smer 03 • Rýchly servis &amp; normy</span>
+            <span class="dir-fit">Poruchy, dodávky &amp; revízie</span>
+          </div>
+          <h2>Bezpečný Impulz</h2>
+          <p>
+            Osemuholníková bezpečnostná pečať so symetrickým impulzom vo farbách VDE izolovaného náradia. Maximálna viditeľnosť na mobile pri poruche, pracovnej veste aj aute.
+          </p>
+        </div>
+
+        <div class="logo-stage">
+          <div>
+            <span class="stage-label">Hlavné horizontálne logo</span>
+            <div class="lockup-primary">
+              <div class="lockup-row">
+                <!-- SVG Mark 3: Octagonal Safety Seal + Geometric Bolt -->
+                <svg width="56" height="56" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M20 6 H44 L58 20 V44 L44 58 H20 L6 44 V20 Z" class="svg-shield"/>
+                  <path d="M22 11 H42 L53 22 V42 L42 53 H22 L11 42 V22 Z" class="svg-ring" stroke-width="2.5"/>
+                  <path d="M34.5 17 L21 34.5 H31 L29.5 47 L43 29.5 H33 Z" class="svg-bolt"/>
+                </svg>
+                <div class="wordmark-stack">
+                  <span class="brand-title js-brand-title">ORAVA ELEKTRO</span>
+                  <span class="brand-sub js-brand-sub">ELEKTROINŠTALÁCIE • ORAVA</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-lockups">
+            <div class="sub-box">
+              <span class="stage-label">Vertikálny odznak</span>
+              <div class="stacked-lockup">
+                <svg width="42" height="42" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M20 6 H44 L58 20 V44 L44 58 H20 L6 44 V20 Z" class="svg-shield"/>
+                  <path d="M22 11 H42 L53 22 V42 L42 53 H22 L11 42 V22 Z" class="svg-ring" stroke-width="2.5"/>
+                  <path d="M34.5 17 L21 34.5 H31 L29.5 47 L43 29.5 H33 Z" class="svg-bolt"/>
+                </svg>
+                <div class="wordmark-stack">
+                  <span class="brand-title js-brand-title">ORAVA ELEKTRO</span>
+                  <span class="brand-sub js-brand-sub">ELEKTROINŠTALÁCIE • ORAVA</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sub-box">
+              <span class="stage-label">Škálovanie ikony (Favicon)</span>
+              <div class="scale-strip">
+                <div class="scale-item">
+                  <svg width="40" height="40" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <path d="M20 6 H44 L58 20 V44 L44 58 H20 L6 44 V20 Z" class="svg-shield"/>
+                    <path d="M22 11 H42 L53 22 V42 L42 53 H22 L11 42 V22 Z" class="svg-ring" stroke-width="2.5"/>
+                    <path d="M34.5 17 L21 34.5 H31 L29.5 47 L43 29.5 H33 Z" class="svg-bolt"/>
+                  </svg>
+                  <span>40px</span>
+                </div>
+                <div class="scale-item">
+                  <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <path d="M20 6 H44 L58 20 V44 L44 58 H20 L6 44 V20 Z" class="svg-shield"/>
+                    <path d="M34.5 15 L19 34.5 H30.5 L28.5 49 L45 29.5 H33.5 Z" class="svg-bolt"/>
+                  </svg>
+                  <span>24px</span>
+                </div>
+                <div class="scale-item">
+                  <svg width="16" height="16" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <path d="M20 6 H44 L58 20 V44 L44 58 H20 L6 44 V20 Z" class="svg-shield"/>
+                    <path d="M35 14 L18 35 H30.5 L28 50 L46 29 H33.5 Z" class="svg-bolt"/>
+                  </svg>
+                  <span>16px</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini Web Preview -->
+        <div class="section-block">
+          <div class="block-heading">
+            <span>Náhľad hlavičky &amp; Hero (podľa zadanie.md)</span>
+            <span>Radius: 4px</span>
+          </div>
+          <div class="web-mockup" style="background:#F4F5F6; color:#14171A;">
+            <div class="web-nav" style="background:#14171A; color:#FFFFFF;">
+              <div class="web-nav-brand" style="font-family:'Barlow',sans-serif; letter-spacing:0.02em;">
+                <svg width="20" height="20" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M20 6 H44 L58 20 V44 L44 58 H20 L6 44 V20 Z" fill="#F5B800"/>
+                  <path d="M34.5 16 L20 34.5 H30.5 L29 48 L44 29.5 H33.5 Z" fill="#14171A"/>
+                </svg>
+                <span class="js-brand-title">ORAVA ELEKTRO</span>
+              </div>
+              <div class="web-nav-links" style="color:#E5E7EB;">
+                <span>Služby</span>
+                <span>Ukážky</span>
+                <span>Cenník</span>
+              </div>
+              <a href="tel:+421905123456" class="web-tel-btn" style="background:#F5B800; color:#14171A; border-radius:4px; font-family:'JetBrains Mono',monospace;">
+                ⚡ 0905 123 456
+              </a>
+            </div>
+            <div class="web-hero">
+              <div>
+                <h3 style="font-family:'Barlow',sans-serif; font-weight:800; text-transform:uppercase;">Rýchly servis &amp; bezpečné rozvody na Orave.</h3>
+                <p>Opravy porúch, revízie a nové inštalácie podľa platných noriem STN.</p>
+                <span class="web-cta" style="background:#F5B800; color:#14171A; border-radius:4px; border:1px solid #14171A;">Zavolať na obhliadku</span>
+              </div>
+              <div class="cabinet-mini" style="background:#14171A; color:#F4F5F6; border:2px solid #F5B800; border-radius:4px;">
+                <div style="font-size:7px; color:#F5B800; font-weight:700; display:flex; justify-content:space-between;">
+                  <span>STN NORMA</span>
+                  <span>230/400V</span>
+                </div>
+                <div class="cabinet-row">
+                  <div class="breaker" style="background:#262B31; border:1px solid #4B5563;">L1</div>
+                  <div class="breaker" style="background:#262B31; border:1px solid #4B5563;">L2</div>
+                  <div class="breaker" style="background:#F5B800; color:#14171A;">TEST</div>
+                </div>
+                <div class="cabinet-row">
+                  <div class="breaker" style="background:#262B31; border:1px solid #4B5563;">PE</div>
+                  <div class="breaker" style="background:#262B31; border:1px solid #4B5563;">N</div>
+                  <div class="breaker" style="background:#262B31; border:1px solid #4B5563;">REV</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Design Tokens -->
+        <div class="section-block">
+          <div class="block-heading">
+            <span>Tokeny farieb &amp; Písmo</span>
+            <span>Prísny kontrast žltá+čierna</span>
+          </div>
+          <div class="palette-grid">
+            <div class="swatch-card">
+              <div class="swatch-color" style="background:#14171A; color:#F4F5F6;">#14171A • 16.7:1</div>
+              <div class="swatch-info">
+                <span class="swatch-token">{colors.primary}</span>
+                <span class="swatch-role">Izolačný karbón (štít, hlavička)</span>
+              </div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-color" style="background:#4B5563; color:#FFFFFF;">#4B5563 • 7.0:1</div>
+              <div class="swatch-info">
+                <span class="swatch-token">{colors.secondary}</span>
+                <span class="swatch-role">Grafitová oceľ (texty, popisy)</span>
+              </div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-color" style="background:#F5B800; color:#14171A;">#F5B800 • 9.6:1</div>
+              <div class="swatch-info">
+                <span class="swatch-token">{colors.tertiary}</span>
+                <span class="swatch-role">Bezpečnostná voltová (len s #14171A!)</span>
+              </div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-color" style="background:#F4F5F6; color:#14171A; border-bottom:1px solid #e2e8f0;">#F4F5F6</div>
+              <div class="swatch-info">
+                <span class="swatch-token">{colors.neutral}</span>
+                <span class="swatch-role">Dielenský betón (čistý podklad)</span>
+              </div>
+            </div>
+          </div>
+          <div class="type-specimen">
+            <div style="font-family:'Barlow',sans-serif; font-weight:800; font-size:15px; color:#14171A; text-transform:uppercase;">Barlow 800 — Úderný servisný nadpis</div>
+            <div style="font-family:'Inter',sans-serif; font-size:12px; color:#4B5563;">Inter 400 — Jasné inštrukcie pri akútnej poruche.</div>
+            <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#14171A; font-weight:600;">JetBrains Mono 600 — POHOTOVOSŤ • +421 905 123 456</div>
+          </div>
+        </div>
+
+        <!-- DESIGN.md Spec -->
+        <div class="spec-panel">
+          <div class="spec-header">
+            <div class="spec-tabs">
+              <button type="button" class="active" data-spec-tab="prose" data-target="dir-3">DESIGN.md Prehľad</button>
+              <button type="button" data-spec-tab="raw" data-target="dir-3">Surový YAML + MD</button>
+            </div>
+            <button type="button" class="copy-btn" data-copy="raw-dir-3">Kopírovať DESIGN.md</button>
+          </div>
+
+          <div class="spec-prose" id="prose-dir-3">
+            <div class="spec-item">
+              <h4>## Overview</h4>
+              <p>Vysokokontrastná servisná pohotovosť. Navrhnutá tak, aby človek pri výpadku prúdu z mobilu okamžite našiel tlačidlo zavolania a cítil istotu certifikovaného elektrikára.</p>
+            </div>
+            <div class="spec-item">
+              <h4>## Colors &amp; Typography</h4>
+              <p><code>{colors.tertiary}</code> (#F5B800) sa kombinuje VÝHRADNE s tmavým <code>{colors.primary}</code> (#14171A) pre kontrast 9.6:1 — nikdy s bielym textom. Rázne nadpisy v <code>Barlow</code> (800).</p>
+            </div>
+            <div class="spec-item">
+              <h4>## Layout, Elevation &amp; Shapes</h4>
+              <p>Ostré technické zrazenia a malé polomery <code>4px</code> (<code>{rounded.sm}</code>). Dôraz na mobilnú použiteľnosť, pevné kontúry namiesto rozmazaných tieňov.</p>
+            </div>
+            <div class="spec-item">
+              <h4>## Do's and Don'ts</h4>
+              <ul>
+                <li><strong>Do:</strong> Na žlté plochy <code>{colors.tertiary}</code> vždy vkladaj text vo farbe <code>{colors.primary}</code> (#14171A).</li>
+                <li><strong>Don't:</strong> Nikdy nepoužívaj žltý text na svetlom pozadí #F4F5F6 ani biely text na žltom tlačidle.</li>
+              </ul>
+            </div>
+          </div>
+
+          <pre class="spec-raw" id="raw-dir-3">---
+name: "Bezpečný Impulz — Elektroinštalácie na hornej Orave"
+description: "Vysokokontrastná úžitková identita pre rýchly servis porúch, normy STN a maximálnu viditeľnosť."
+colors:
+  primary: "#14171A"
+  secondary: "#4B5563"
+  tertiary: "#F5B800"
+  neutral: "#F4F5F6"
+  surface-elevated: "#FFFFFF"
+typography:
+  h1:
+    fontFamily: "Barlow"
+    fontSize: "2.625rem"
+    fontWeight: 800
+    lineHeight: 1.12
+  body-md:
+    fontFamily: "Inter"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.55
+  label-caps:
+    fontFamily: "JetBrains Mono"
+    fontSize: "0.75rem"
+    fontWeight: 700
+    letterSpacing: "0.08em"
+spacing:
+  unit: "4px"
+  sm: "8px"
+  md: "16px"
+  lg: "28px"
+  xl: "56px"
+rounded:
+  none: "0px"
+  sm: "4px"
+  md: "6px"
+elevation:
+  card: "0 1px 0 rgba(20, 23, 26, 0.12)"
+  cabinet: "0 10px 24px rgba(20, 23, 26, 0.22)"
+components:
+  button-cta:
+    backgroundColor: "{colors.tertiary}"
+    textColor: "{colors.primary}"
+    borderColor: "{colors.primary}"
+    borderRadius: "{rounded.sm}"
+    padding: "10px 18px"
+  card-service:
+    backgroundColor: "{colors.surface-elevated}"
+    borderColor: "#D1D5DB"
+    borderRadius: "{rounded.md}"
+---
+
+## Overview
+Bezpečný Impulz je vizuálny systém pre okamžitú dôveru v krízových situáciách (výpadok prúdu, revízia, havarijná oprava). Symbolika vychádza z certifikačnej pečate a VDE izolačných farieb.
+
+## Colors
+- **Primary (`{colors.primary}`):** Karbónová čierna pre vysokokontrastnú hlavičku, logotyp a pečať.
+- **Secondary (`{colors.secondary}`):** Grafitová sivá pre technické popisy a sekundárne ovládanie.
+- **Tertiary (`{colors.tertiary}`):** Bezpečnostná voltová žltá pre akčné tlačidlá a vnútorný impulz loga. Vždy párovaná s `{colors.primary}` (kontrast 9.6:1).
+- **Neutral (`{colors.neutral}`):** Neutrálne svetlé pozadie pre pohodlné čítanie obsahu stránky.
+
+## Typography
+Titulky používajú `Barlow` (800) s pevným vertikálnym rytmom. Obsah je v `Inter` (400/500) a technické štítky v `JetBrains Mono`.
+
+## Layout
+Kompaktná mriežka optimalizovaná pre mobilnú obrazovku: telefónne číslo a oblasť pôsobnosti sú nad ohybom na prvý pohľad.
+
+## Elevation & Depth
+Namiesto mäkkých tieňov používaj ostré 1px–2px kontúry v odtieňoch sivej alebo karbónovej.
+
+## Shapes
+Technické malé zaoblenie `{rounded.sm}` (`4px`) a 45° skosené rohy inšpirované osemuholníkom loga.
+
+## Components
+- **Header:** Tmavá karbónová lišta `{colors.primary}` so žltým logom a vysoko viditeľným tlačidlom `button-cta` (`tel:`).
+
+## Do's and Don'ts
+- **Do:** Vždy páruj `{colors.tertiary}` (#F5B800) výlučne s tmavým písmom `{colors.primary}` (#14171A).
+- **Don't:** Nikdy nepoužívaj biely text na žltej ani žltý text na svetlom podklade `{colors.neutral}` (neprejde WCAG kontrastom).</pre>
+        </div>
+      </article>
+    </main>
+
+    <!-- Final Decision Matrix -->
+    <section class="matrix-card" aria-label="Rozhodovacia matica">
+      <h2>Rýchle porovnanie smerov pre vaše rozhodnutie</h2>
+      <p>Zhrnutie podľa kritérií zo súborov <code>zadanie.md</code> a <code>positioning.md</code>.</p>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Kritérium</th>
+            <th>Smer 01: Čistý Rozvádzač</th>
+            <th>Smer 02: Oravský Domov &amp; Iskra</th>
+            <th>Smer 03: Bezpečný Impulz</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Hlavný symbol loga</td>
+            <td>Modulárny DIN rozvádzač v tvare „E“ s aktívnym medeným spínačom</td>
+            <td>Štít domu s presahom strechy + uzemnená medená zástrčka</td>
+            <td>Osemuholníková bezpečnostná pečať + symetrický blesk</td>
+          </tr>
+          <tr>
+            <td>Čo komunikuje zákazníkovi</td>
+            <td>„Urobíme to čisto, prehľadne a systematicky.“</td>
+            <td>„Sme spoľahlivý lokálny majster pre váš rodinný dom.“</td>
+            <td>„Prídeme rýchlo, vyriešime poruchu a všetko bude podľa normy.“</td>
+          </tr>
+          <tr>
+            <td>Prepojenie s motívom skrinky na webe</td>
+            <td><strong>Najsilnejšie (1:1):</strong> logo a otvárajúca sa skrinka v Hero sú jeden vizuálny jazyk</td>
+            <td><strong>Domácke:</strong> skrinka je prezentovaná ako bezpečné srdce domu</td>
+            <td><strong>Technické:</strong> skrinka pôsobí ako certifikovaný merací / servisný panel</td>
+          </tr>
+          <tr>
+            <td>Použitie v teréne (auto, tričko, pečiatka)</td>
+            <td>Veľmi čisté, moderné, vynikne na bielych aj tmavých vozidlách</td>
+            <td>Priateľské a zapamätateľné na výšivke polokošele či vizitke</td>
+            <td>Maximálna viditeľnosť z diaľky (karbón + voltová žltá)</td>
+          </tr>
+          <tr>
+            <td>Odporúčaná voľba, ak...</td>
+            <td>Chcete pôsobiť ako moderná precízna firma na novostavby a čisté rozvádzače (najbližšie k hlavnému mottu).</td>
+            <td>Chcete najviac osloviť majiteľov starších domov a rodiny na Orave ľudským prístupom.</td>
+            <td>Chcete stavať na rýchlom výjazde pri poruchách, revíziách a výraznej brandovej pečati.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer class="studio-footer">
+      Vygenerované pre projekt <strong>Elektroinštalácie na hornej Orave</strong> • Štruktúra tokenov a sekcií podľa <code>google-labs-code/design.md</code>.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const brandInput = document.getElementById('brandNameInput');
+      const subInput = document.getElementById('brandSubInput');
+      const brandTitles = document.querySelectorAll('.js-brand-title');
+      const brandSubs = document.querySelectorAll('.js-brand-sub');
+
+      function updateBrandText() {
+        const titleVal = brandInput.value.trim() || 'ORAVA ELEKTRO';
+        const subVal = subInput.value.trim() || 'ELEKTROINŠTALÁCIE • ORAVA';
+        brandTitles.forEach((el) => {
+          el.textContent = titleVal;
+        });
+        brandSubs.forEach((el) => {
+          el.textContent = subVal;
+        });
+      }
+
+      brandInput.addEventListener('input', updateBrandText);
+      subInput.addEventListener('input', updateBrandText);
+
+      // Background mode switch
+      const bgSwitch = document.getElementById('bgModeSwitch');
+      bgSwitch.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-mode]');
+        if (!btn) return;
+        document.body.classList.remove('mode-light', 'mode-dark', 'mode-mono');
+        document.body.classList.add(btn.dataset.mode);
+        bgSwitch.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+
+      // Layout / focus switch
+      const layoutSwitch = document.getElementById('layoutSwitch');
+      const grid = document.getElementById('directionsGrid');
+      const cards = document.querySelectorAll('.direction-card');
+
+      layoutSwitch.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-view]');
+        if (!btn) return;
+        const view = btn.dataset.view;
+        layoutSwitch.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        if (view === 'all') {
+          grid.classList.remove('single-focus');
+          cards.forEach((c) => c.classList.remove('hidden'));
+        } else {
+          grid.classList.add('single-focus');
+          cards.forEach((c) => {
+            c.classList.toggle('hidden', !c.classList.contains(view));
+          });
+        }
+      });
+
+      // DESIGN.md tabs (Prose vs Raw YAML+MD)
+      document.querySelectorAll('.spec-tabs').forEach((tabGroup) => {
+        tabGroup.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-spec-tab]');
+          if (!btn) return;
+          const target = btn.dataset.target;
+          const mode = btn.dataset.specTab;
+
+          tabGroup.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const prose = document.getElementById('prose-' + target);
+          const raw = document.getElementById('raw-' + target);
+          if (mode === 'raw') {
+            prose.classList.add('hidden');
+            raw.classList.add('active');
+          } else {
+            prose.classList.remove('hidden');
+            raw.classList.remove('active');
+          }
+        });
+      });
+
+      // Copy DESIGN.md buttons
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const sourceEl = document.getElementById(btn.dataset.copy);
+          if (!sourceEl) return;
+          try {
+            await navigator.clipboard.writeText(sourceEl.textContent);
+            const orig = btn.textContent;
+            btn.textContent = 'Skopírované ✓';
+            btn.classList.add('copied');
+            setTimeout(() => {
+              btn.textContent = orig;
+              btn.classList.remove('copied');
+            }, 1800);
+          } catch {
+            btn.textContent = 'Kopíruj zo Surového MD';
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
